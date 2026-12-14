@@ -98,9 +98,9 @@ export function ReviewProvenanceView() {
 
   const chain = buildProvenanceChain(project)
   const chainIsComplete = isCompleteChain(chain)
-  const referenceEntries = chain.sources.map(source => formatWorksCitedEntry(source, project.citationStyle))
+  const referenceEntries = chain.sources.map(formatWorksCitedEntry)
   const citationText = chain.draftPassage?.citationText ||
-    chain.sources.map(source => formatInTextCitation(source, project.citationStyle)).join(' ')
+    chain.sources.map(formatInTextCitation).join(' ')
 
   const handleCompleteReview = () => {
     if (!chain.draftPassage || !chainIsComplete) {

@@ -519,11 +519,11 @@ export function normalizeProjectTitle(title?: string): string {
 }
 
 // Citation formatting functions
-export function formatInTextCitation(source: Source, _citationStyle: CitationStyle): string {
+export function formatInTextCitation(source: Source): string {
   return `(${source.author.split(' ').pop() || 'Unknown'} ${source.year})`
 }
 
-export function formatWorksCitedEntry(source: Source, _citationStyle: CitationStyle): string {
+export function formatWorksCitedEntry(source: Source): string {
   return formatMLAEntry(source)
 }
 
