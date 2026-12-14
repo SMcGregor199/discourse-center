@@ -68,7 +68,7 @@ export function CitationsLibrary() {
                         {source.author} ({source.year})
                       </p>
                       <p className="citation-source-entry">
-                        {formatWorksCitedEntry(source, project.citationStyle)}
+                        {formatWorksCitedEntry(source)}
                       </p>
                     </article>
                   ))}

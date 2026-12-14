@@ -9,6 +9,8 @@ import {
   createExportRecord,
   createProject,
   createResearchItem,
+  formatInTextCitation,
+  formatWorksCitedEntry,
   loadProject,
   loadProjects,
   saveProject,
@@ -27,6 +29,24 @@ const LEGACY_CONTENT = {
 
 beforeEach(() => {
   localStorage.clear()
+})
+
+test('formats in-text citations and works cited entries for a saved MLA project', () => {
+  const project = createProject('Citation test', 'mla')
+  saveProject(project)
+  addSource(project.id, {
+    type: 'book',
+    author: 'Jane Smith',
+    title: 'Research Methods',
+    publisher: 'Example Press',
+    year: '2023',
+  })
+
+  const saved = loadProject(project.id)
+  expect(saved?.citationStyle).toBe('mla')
+  const source = saved!.sources[0]
+  expect(formatInTextCitation(source)).toBe('(Smith 2023)')
+  expect(formatWorksCitedEntry(source)).toBe('Jane Smith. "Research Methods." Example Press, 2023.')
 })
 
 describe('storage workflow model migration', () => {

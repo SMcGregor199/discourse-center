@@ -1,15 +1,14 @@
 import { useState } from 'react'
-import { addSource, removeSource, updateSource, formatWorksCitedEntry, formatInTextCitation, type Source, type CitationStyle } from '../lib/storage'
+import { addSource, removeSource, updateSource, formatWorksCitedEntry, formatInTextCitation, type Source } from '../lib/storage'
 
 type CitationManagerProps = {
   projectId: string
   sources: Source[]
-  citationStyle: CitationStyle
   onInsertCitation: (citation: string) => void
   onSourcesChange: (sources: Source[]) => void
 }
 
-export function CitationManager({ projectId, sources, citationStyle, onInsertCitation, onSourcesChange }: CitationManagerProps) {
+export function CitationManager({ projectId, sources, onInsertCitation, onSourcesChange }: CitationManagerProps) {
   const [showAddSource, setShowAddSource] = useState(false)
   const [editingSource, setEditingSource] = useState<Source | null>(null)
   const [formData, setFormData] = useState({
@@ -89,12 +88,12 @@ export function CitationManager({ projectId, sources, citationStyle, onInsertCit
   }
 
   const handleInsertCitation = (source: Source) => {
-    const citation = formatInTextCitation(source, citationStyle)
+    const citation = formatInTextCitation(source)
     onInsertCitation(citation)
   }
 
   const generateWorksCited = () => {
-    return sources.map(source => formatWorksCitedEntry(source, citationStyle)).join('\n\n')
+    return sources.map(formatWorksCitedEntry).join('\n\n')
   }
 
   const getWorksCitedTitle = () => {
@@ -237,7 +236,7 @@ export function CitationManager({ projectId, sources, citationStyle, onInsertCit
                   {source.journal && ` • ${source.journal}`}
                 </p>
                 <p className="source-citation">
-                  <strong>In-text:</strong> {formatInTextCitation(source, citationStyle)}
+                  <strong>In-text:</strong> {formatInTextCitation(source)}
                 </p>
               </div>
               <div className="source-actions">

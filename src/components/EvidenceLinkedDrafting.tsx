@@ -63,7 +63,7 @@ export function EvidenceLinkedDrafting() {
     ? project.sources.filter(source => selectedClaim.sourceIds.includes(source.id))
     : []
   const citationText = linkedSources.length > 0
-    ? linkedSources.map(source => formatInTextCitation(source, project.citationStyle)).join(' ')
+    ? linkedSources.map(formatInTextCitation).join(' ')
     : ''
 
   const handleSubmit = (event: FormEvent) => {
