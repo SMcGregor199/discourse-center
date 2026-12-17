@@ -87,3 +87,41 @@ it('requires confirmation before local removal', async () => {
   expect(removeAsset).toHaveBeenCalledWith('a')
   expect(screen.queryByText('Test.pdf')).toBeNull()
 })
+
+it('reserves both arrows for native panning whenever the page overflows', async () => {
+  vi.mocked(createAsset).mockRejectedValue(new Error("quota"))
+  mount()
+  await choose()
+  const region = await screen.findByRole('region', { name: 'Reading page' })
+  await screen.findByText(/PDF 1 of 2/)
+  Object.defineProperties(region, {
+    clientWidth: { value: 1035 },
+    scrollWidth: { value: 1286, configurable: true },
+  })
+  region.focus()
+  for (const scrollLeft of [0, 120, 251]) {
+    region.scrollLeft = scrollLeft
+    for (const key of ['ArrowLeft', 'ArrowRight']) {
+      expect(fireEvent.keyDown(region, { key })).toBe(true)
+    }
+  }
+  expect(drawPage).toHaveBeenCalledTimes(1)
+  Object.defineProperty(region, 'scrollWidth', { value: 1035 })
+  expect(fireEvent.keyDown(region, { key: 'ArrowRight' })).toBe(false)
+  await screen.findByText(/PDF 2 of 2/)
+})
+
+it('leaves a saved original and its position alone when rendering on reopen fails', async () => {
+  vi.mocked(readAsset).mockResolvedValue({
+    asset: { id: 'a', filename: 'Test.pdf', size: 2, pages: 2, manual: {}, imported: '2026-12-17' },
+    blob: new Blob(['ab']),
+    position: { index: 1, offset: .4, zoom: 'width' },
+  })
+  vi.mocked(drawPage).mockRejectedValue(new Error('Incomplete rendering'))
+  mount('/reader/a')
+  expect(await screen.findByRole('alert')).toHaveTextContent('Incomplete rendering')
+  expect(readAsset).toHaveBeenCalledWith('a')
+  expect(removeAsset).not.toHaveBeenCalled()
+  expect(createAsset).not.toHaveBeenCalled()
+  expect(updateAsset).not.toHaveBeenCalled()
+})

@@ -21,7 +21,7 @@ function Library({ select }: { select: (file: File) => void }) {
     <p>Choose a trusted PDF you have permission to read. Up to 50 MiB and 300 pages.</p>
     <p>A copy stays in this browser profile on this site. It can be lost if storage is cleared or evicted.
       Keep your original. Use a private device and a dedicated, non-incognito profile.</p>
-    <p>Use ← and → while the page has focus to turn pages. Forms, links and annotations are disabled.</p>
+    <p>With the page focused, ← and → scroll wide pages or turn pages when the page fits. Previous and Next always turn pages. Forms, links and annotations are disabled.</p>
     <label>Import local PDF
       <input type="file" accept=".pdf,application/pdf" onChange={event => {
         const file = event.target.files?.[0]
@@ -261,6 +261,8 @@ function Session({ selection: input, close, savedImport }: {
         if (!view || busy || event.target !== event.currentTarget || !window.getSelection()?.isCollapsed ||
           event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return
         if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          const region = event.currentTarget
+          if (region.scrollWidth > region.clientWidth) return
           event.preventDefault()
           move.current({ index: view.index + (event.key === 'ArrowLeft' ? -1 : 1) })
         }
