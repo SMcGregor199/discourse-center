@@ -126,6 +126,7 @@ export function Dashboard() {
             <span className="reset-icon">↻</span>
             <span>Reset</span>
           </button>
+          <button className="image-repo-btn" onClick={() => navigate("/reader")}>Reader</button>
           <button className="image-repo-btn" onClick={openImageRepository}>
             📷 Images
           </button>

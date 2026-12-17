@@ -1,0 +1,117 @@
+.pdf-reader {
+  color: #183339;
+  background: #f7f8f5;
+  min-height: 100dvh;
+  overflow-wrap: anywhere;
+}
+.pdf-reader a { color: #12564f; text-underline-offset: .2em; }
+.pdf-reader :is(button, input, input::file-selector-button) {
+  background: white;
+  color: #154d49;
+  border: 1px solid #829c97;
+  border-radius: .45rem;
+  font: inherit;
+  padding: .45rem .75rem;
+  max-width: 100%;
+}
+.pdf-reader button { cursor: pointer; margin: .15rem; }
+.pdf-reader button:disabled { opacity: .55; cursor: default; }
+.pdf-reader button:enabled:hover { background: #dfefeb; }
+.pdf-reader :focus-visible { outline: 3px solid #176cdc; outline-offset: 2px; }
+.pdf-reader [role=alert] { color: #882917; padding: .6rem 1rem; }
+.shelf { margin: auto; max-width: 46rem; padding: 3rem 1.25rem; }
+.shelf h1, .shelf h2 { font-family: Georgia, serif; font-weight: normal; }
+.shelf h1 { font-size: 3rem; margin: 1rem 0; }
+.shelf label { display: grid; margin: 1rem 0; gap: .4rem; font-weight: 600; }
+.shelf input { width: 100%; min-width: 0; }
+.shelf input::file-selector-button, .shelf form button {
+  color: white; background: #185951; margin-right: .75rem; cursor: pointer;
+}
+.shelf article { border-top: 1px solid #b1c5c0; padding: 1rem 0; }
+.shelf h3 { margin: 0; }
+.reading { display: flex; flex-direction: column; height: 100dvh; }
+.reading header, .reading nav, .reading form {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .25rem;
+}
+.reading header { padding: .5rem 1rem; max-height: 40dvh; overflow: auto; }
+.reading strong { flex: 1; min-width: 8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.reading input { width: 5rem; }
+.reading [role=status] { text-align: center; font-size: .9rem; padding-bottom: .45rem; }
+.reading .paper-area {
+  flex: 1; overflow: auto; padding: 16px; background: #dfe5e3;
+  scrollbar-gutter: stable; outline-offset: -3px;
+}
+.sheet { position: relative; margin: auto; background: white; box-shadow: 0 2px 12px #18272a22; }
+.sheet canvas { display: block; width: 100%; height: 100%; }
+/* Copyright 2014 Mozilla Foundation
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+.sheet .textLayer {
+  --scale-round-x: 1px;
+  --scale-round-y: 1px;
+  color-scheme: only light;
+
+  position: absolute;
+  text-align: initial;
+  inset: 0;
+  overflow: clip;
+  opacity: 1;
+  line-height: 1;
+  letter-spacing: normal;
+  word-spacing: normal;
+  -webkit-text-size-adjust: none;
+     -moz-text-size-adjust: none;
+          text-size-adjust: none;
+  forced-color-adjust: none;
+  transform-origin: 0 0;
+  caret-color: CanvasText;
+  z-index: 0;
+
+  &.highlighting {
+    touch-action: none;
+  }
+
+  :is(span, br) {
+    color: transparent;
+    position: absolute;
+    white-space: pre;
+    cursor: text;
+    transform-origin: 0% 0%;
+    -webkit-user-select: text;
+       -moz-user-select: text;
+            user-select: text;
+  }
+  --min-font-size: 1;
+  --text-scale-factor: calc(var(--total-scale-factor) * var(--min-font-size));
+  --min-font-size-inv: calc(1 / var(--min-font-size));
+
+  > :not(.markedContent),
+  .markedContent span:not(.markedContent) {
+    z-index: 1;
+
+    --font-height: 0;
+    font-size: calc(var(--text-scale-factor) * var(--font-height));
+
+    --scale-x: 1;
+    --rotate: 0deg;
+    transform: rotate(var(--rotate)) scaleX(var(--scale-x))
+      scale(var(--min-font-size-inv));
+  }
+  .markedContent { display: contents; }
+  ::selection { background: #3985dd55; }
+}
+.sheet [data-main-rotation="90"] { transform: rotate(90deg) translateY(-100%); }
+.sheet [data-main-rotation="180"] { transform: rotate(180deg) translate(-100%, -100%); }
+.sheet [data-main-rotation="270"] { transform: rotate(270deg) translateX(-100%); }
