@@ -28,13 +28,13 @@ function getCitationText(project: Project, draftPassage: DraftPassage): string {
   }
 
   const sources = project.sources.filter(source => draftPassage.sourceIds.includes(source.id))
-  return sources.map(source => formatInTextCitation(source, project.citationStyle)).join(' ')
+  return sources.map(formatInTextCitation).join(' ')
 }
 
 function buildMarkdownExport(project: Project, draftPassage: DraftPassage): string {
   const citationText = getCitationText(project, draftPassage)
   const sources = project.sources.filter(source => draftPassage.sourceIds.includes(source.id))
-  const referenceEntries = sources.map(source => formatWorksCitedEntry(source, project.citationStyle))
+  const referenceEntries = sources.map(formatWorksCitedEntry)
   const passage = citationText ? `${draftPassage.text} ${citationText}` : draftPassage.text
 
   if (referenceEntries.length === 0) {

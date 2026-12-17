@@ -374,7 +374,6 @@ export function EditorShell() {
             <CitationManager
               projectId={projectId!}
               sources={project.sources}
-              citationStyle={project.citationStyle}
               onInsertCitation={insertCitation}
               onSourcesChange={handleSourcesChange}
             />
