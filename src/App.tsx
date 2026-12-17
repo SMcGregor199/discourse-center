@@ -1,4 +1,5 @@
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom'
+import { lazy, Suspense } from 'react'
+import { BrowserRouter as Router, Routes, Route, useLocation, useMatch } from 'react-router-dom'
 import { Dashboard } from './components/Dashboard'
 import { EditorShell } from './components/EditorShell'
 import { ImageRepository } from './components/ImageRepository'
@@ -13,14 +14,21 @@ import { ExportScreen } from './components/ExportScreen'
 import { TutorialOverlay } from './components/TutorialOverlay'
 import './App.css'
 
+const PdfReader = lazy(() => import('./components/PdfReader'))
+
 function AppLayout() {
   const location = useLocation()
   const isEditorRoute = location.pathname.startsWith('/editor/')
+  const isReader = useMatch('/reader/:assetId?')
+  const layout = isEditorRoute ? 'app app--editor' : 'app'
 
   return (
     <>
-      <main className={isEditorRoute ? 'app app--editor' : 'app'}>
+      <main className={isReader ? undefined : layout}>
         <Routes>
+          <Route path="/reader/:assetId?" element={
+            <Suspense fallback={<p>Opening reader…</p>}><PdfReader /></Suspense>
+          } />
           <Route path="/" element={<Dashboard />} />
           <Route path="/projects/:projectId" element={<ProjectWorkflowHome />} />
           <Route path="/projects/:projectId/research-items/new" element={<ResearchItemIntake />} />
@@ -34,7 +42,7 @@ function AppLayout() {
           <Route path="/citations" element={<CitationsLibrary />} />
         </Routes>
       </main>
-      <TutorialOverlay />
+      {!isReader && <TutorialOverlay />}
     </>
   )
 }
