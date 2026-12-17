@@ -20,9 +20,10 @@ are stored separately.
 - `tests/` contains Vitest suites using jsdom and React Testing Library.
 
 The guided evidence-to-prose MVP and its [specification](docs/features/guided-evidence-to-prose-mvp.md)
-represent an earlier product exploration. The maintainer will establish the
-future product vision in a later task. Preserve existing functionality unless
-explicitly authorized to change it. Do not independently extend the historical
+represent an earlier product exploration. The [product vision](docs/product/PRODUCT_VISION.md)
+establishes the current approved working direction. The [discovery record](docs/product/PRODUCT_DISCOVERY.md)
+is nonbinding except for explicitly approved decisions. Preserve existing
+functionality unless explicitly authorized to change it. Do not independently extend the historical
 MVP model into new features.
 
 ## 2. Engineering commands
